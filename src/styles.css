@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.nav-grass {
+  background-image: url('https://cdn.britannica.com/22/215522-050-8315BB78/green-grass-close-up.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.nav-overlay {
+  background: rgba(0, 0, 0, 0.35); 
+}
+
+body {
+
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; 
+  background-repeat: no-repeat;
+}
+
+.page-overlay {
+  background: rgba(255, 255, 255, 0.80);
+  min-height: 100vh;
+}
+

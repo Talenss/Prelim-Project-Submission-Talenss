@@ -1,0 +1,52 @@
+<div class="mb-6">
+  <h2 class="text-3xl font-bold">Employee Directory</h2>
+  <p class="text-gray-700 mt-1">
+    Get to know our dedicated employees — the people who will assist you with every question,
+    concern, and gardening need. Our team is committed to bringing you the best support and
+    sustainable solutions.
+  </p>
+</div>
+
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+  <div class="flex gap-3 items-center w-full md:w-auto">
+    <input [(ngModel)]="filter"
+           class="border rounded px-3 py-2 text-sm w-full md:w-64"
+           placeholder="Search name, role, location or email" />
+    <div class="text-sm text-gray-500">Showing <span class="font-medium">{{ visibleEmployees.length }}</span></div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <article *ngFor="let emp of visibleEmployees" class="bg-white border rounded-lg p-4 shadow-sm flex flex-col">
+    <header class="flex items-center gap-3">
+      <div
+        class="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center text-green-700 font-semibold">
+        {{ getInitials(emp.fullName) }}
+      </div>
+
+      <div>
+        <div class="font-semibold">{{ emp.fullName }}</div>
+        <div class="text-xs text-gray-500">{{ emp.role }} • {{ emp.location }}</div>
+      </div>
+    </header>
+
+    <p class="mt-3 text-gray-600 text-sm flex-1">{{ emp.bio }}</p>
+
+    <div class="mt-4">
+      <a class="text-green-600 hover:underline text-sm" href="mailto:{{ emp.email }}">
+        {{ emp.email }}
+      </a>
+      <div class="text-xs text-gray-400 mt-1">{{ emp.status }}</div>
+    </div>
+
+    <div class="mt-3 flex justify-end">
+      <button class="px-2 py-1 text-xs border rounded text-gray-700 hover:bg-gray-50">
+        View profile
+      </button>
+    </div>
+  </article>
+</div>
+
+<div class="mt-6 text-sm text-gray-500">
+  Tip: search by name, role, location, or employee number.
+</div>
